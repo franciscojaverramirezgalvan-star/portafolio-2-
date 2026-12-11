@@ -47,6 +47,6 @@ docs/                 CV y certificados en PDF
 
 ## Notas sobre la publicación
 
-- **GitHub Pages no ejecuta PHP.** Ahí el formulario no envía el correo directamente, sino que abre la aplicación de correo del visitante con el mensaje listo. En un hosting con PHP, como Hostinger, se envía directo.
+- **Formulario de contacto:** en un hosting con PHP (Hostinger) usa `contacto.php`. En GitHub Pages, que no ejecuta PHP, envía el mensaje con [FormSubmit](https://formsubmit.co) al correo de `data-to` en `index.html`. La primera vez llega un correo de activación: hay que abrirlo y tocar "Activate Form" una sola vez.
 - **Vista previa al compartir:** WhatsApp y LinkedIn necesitan la dirección completa de la imagen. En `index.html`, en la línea `og:image`, usa
   `https://franciscojaverramirezgalvan-star.github.io/portafolio-2-/assets/og-portafolio.jpg`.
