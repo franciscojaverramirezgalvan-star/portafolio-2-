@@ -1,0 +1,78 @@
+/* ===== Capa extra: más movimiento e interacción ===== */
+
+/* Red de nodos en el hero */
+.hero>.red{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* Cifras del hero */
+.kpis{display:flex;flex-wrap:wrap;gap:1rem 0;list-style:none;margin:2rem 0 0;padding:0}
+.kpis li{display:flex;flex-direction:column;padding:0 1.4rem;border-left:2px solid var(--line)}
+.kpis li:first-child{padding-left:0;border-left:0}
+.kpis b{font:800 2.1rem/1.05 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.kpis span{font-size:.85rem;color:var(--mute)}
+.anim .hero>div>:nth-child(5){animation-delay:.48s}
+
+/* Títulos que se "decodifican" */
+h2 .scr{display:inline-block}
+h2 .scr .x{color:var(--acc);opacity:.75}
+
+/* Cursor con anillo que sigue al puntero */
+.anillo{position:fixed;left:0;top:0;z-index:60;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--acc);border-radius:50%;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s,border-color .25s}
+.anillo.vivo{opacity:.85}
+.anillo.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:transparent}
+.anillo.txt{width:6px;height:30px;margin:-15px 0 0 -3px;border-radius:3px}
+.anillo.clic{width:24px;height:24px;margin:-12px 0 0 -12px;background:color-mix(in srgb,var(--signal) 40%,transparent)}
+
+/* Onda al hacer clic */
+.btn,.filtros button,.chips button,.pasos button,.disp button,.copiar,.term-sug button{position:relative;overflow:hidden}
+.onda{position:absolute;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;scale:0;animation:onda .6s ease-out forwards}
+@keyframes onda{to{scale:1;opacity:0}}
+
+/* Pestañas de "Cómo trabajo" con avance automático */
+.pasos button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--signal);transform:scaleX(var(--prog,0));transform-origin:left;opacity:0;transition:opacity .3s}
+.pasos.auto button[aria-selected="true"]::after{opacity:1}
+
+/* Terminal */
+.term-intro{margin:-.5rem 0 1.25rem;color:var(--mute)}
+.term-intro code{font:.9em var(--mono);padding:.1rem .4rem;border-radius:4px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.term{background:#0B1622;color:#D6E2EE;border:1px solid #223850;border-radius:10px;font:.9rem/1.6 var(--mono);overflow:hidden;cursor:text;box-shadow:0 30px 60px -30px rgba(5,12,20,.65);transition:box-shadow .3s,border-color .3s}
+.term:focus-within{border-color:#7FAEFF;box-shadow:0 0 0 4px rgba(127,174,255,.18),0 30px 60px -30px rgba(5,12,20,.65)}
+.term-bar{display:flex;align-items:center;gap:.45rem;padding:.6rem .9rem;background:#13243A}
+.term-bar i{width:.75rem;height:.75rem;border-radius:50%;background:#FF5F57}
+.term-bar i:nth-child(2){background:#FEBC2E}.term-bar i:nth-child(3){background:#28C840}
+.term-bar span{flex:1;text-align:center;margin-right:2.5rem;color:#93A6B8;font-size:.8rem}
+.term-out{height:21rem;overflow-y:auto;padding:1rem 1rem .25rem;scrollbar-color:#2B4560 transparent;outline:0}
+.tl{white-space:pre-wrap;word-break:break-word;min-height:1.6em}
+.tl .p{color:#FFC233}
+.tl.ok{color:#7FE0A0}.tl.err{color:#FF8A84}.tl.dim{color:#7D93A8}
+.tl a{color:#7FAEFF;text-underline-offset:3px}
+.tl .k{color:#7FAEFF;display:inline-block;min-width:13ch}
+.tl .y{color:#FFC233}
+.tl.ascii{color:#7FAEFF;line-height:1.25}
+.anim .tl{animation:tl .25s ease-out}
+@keyframes tl{from{opacity:0;translate:0 6px}}
+form.term-in{display:flex;flex-direction:row;align-items:center;gap:.6rem;max-width:none;padding:.2rem 1rem 1rem}
+.term-in label{margin:0;font-weight:400;color:#FFC233;white-space:nowrap}
+.term-in .host{color:#7FE0A0}
+.term-in input{flex:1;min-width:0;padding:0;border:0;border-radius:0;background:none;color:#fff;font:inherit;font-size:max(16px,.9rem);caret-color:#FFC233}
+.term-in input:focus{box-shadow:none;outline:0}
+.term-sug{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.term-sug button{font:.85rem var(--mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:.35rem .8rem;cursor:pointer;transition:border-color .2s,transform .2s,color .2s}
+.term-sug button::before{content:"$ ";color:var(--signal)}
+.term-sug button:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+@media (max-width:30rem){.term-in .host{display:none}.term-out{height:18rem}.term-bar span{margin-right:0}}
+
+/* Confeti */
+.confeti{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+
+/* Marca del logo al pasar */
+@keyframes giro{to{rotate:360deg}}
+.logo.gira{animation:giro .7s cubic-bezier(.3,1.2,.5,1)}
+
+/* Menú: sin cortes de palabra en móvil */
+.top nav a{white-space:nowrap}
+
+/* Proyectos: 3 tarjetas (la principal arriba, dos abajo) */
+@media (min-width:48rem){#proyectos .grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Imagen de Sabores: mostrar desde la barra lateral */
+.card.main img{object-position:left top}

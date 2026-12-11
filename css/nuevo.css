@@ -1,0 +1,110 @@
+/* ===== Idioma, formulario, arquitectura OpenStack y certificados ===== */
+
+/* Botones del encabezado */
+.acciones{display:flex;align-items:center;gap:.5rem}
+.idioma{display:inline-flex;position:relative;padding:3px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font:600 .78rem var(--mono);color:var(--mute)}
+.idioma span{position:relative;z-index:1;padding:.25rem .55rem;border-radius:999px;transition:color .3s}
+.idioma::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--ink);transition:translate .35s cubic-bezier(.3,1.3,.5,1)}
+html:not([lang="en"]) .idioma span:first-child,html[lang="en"] .idioma span:last-child{color:var(--paper)}
+html[lang="en"] .idioma::before{translate:100% 0}
+.idioma:hover{border-color:var(--acc)}
+.anim .traduciendo main{animation:parpadeo .35s ease}
+@keyframes parpadeo{40%{opacity:.35}}
+
+/* Formulario: campo trampa oculto para bots */
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#form button[type="submit"]:disabled{opacity:.7;cursor:progress}
+
+/* ---------- Arquitectura OpenStack ---------- */
+#nube{max-width:56rem}
+.links button[data-nube]::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:-45deg;transition:translate .2s}
+.links button[data-nube]:hover::after{translate:4px 0}
+.nube{display:grid;grid-template-columns:1fr 7rem 1fr;align-items:stretch;margin:1.2rem 0 1rem}
+.nodo{border:2px solid var(--line);border-radius:10px;padding:1rem;background:var(--paper)}
+.nodo h3{margin:0!important;font-size:1.1rem}
+.nodo small{display:block;color:var(--mute);font-size:.8rem;margin-bottom:.8rem}
+.nodo.yo{border-color:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 18%,transparent)}
+.servs{display:flex;flex-wrap:wrap;gap:.45rem}
+.serv{font:.82rem var(--mono);color:var(--ink);background:var(--card);border:1.5px solid var(--acc);border-radius:6px;padding:.4rem .65rem;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.serv.soporte{border-style:dashed;border-color:var(--mute)}
+.serv.vm{border-color:var(--signal)}
+.serv:hover{transform:translateY(-2px)}
+.serv[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.anim #nube.entrando .serv{animation:pop .4s both;animation-delay:calc(.45s + var(--s,0)*45ms)}
+@keyframes pop{from{opacity:0;scale:.6}}
+.red{position:relative;display:flex;align-items:center;justify-content:center}
+.red::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--mute) 0 6px,transparent 6px 10px)}
+.red span{position:relative;z-index:1;font:.7rem/1.25 var(--mono);color:var(--mute);background:var(--card);padding:.2rem .3rem;text-align:center;translate:0 -1.6rem}
+.red i{position:absolute;top:calc(50% - 5px);left:0;width:10px;height:10px;border-radius:50%;background:var(--signal);opacity:0}
+.anim .red i{animation:paquete 2.4s linear infinite}
+.anim .red i:nth-of-type(2){animation-delay:.8s;animation-direction:reverse;background:var(--acc)}
+.anim .red i:nth-of-type(3){animation-delay:1.6s}
+@keyframes paquete{0%{left:0;opacity:0}10%,90%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.serv-info{min-height:5.5rem;padding:.8rem 1rem;border-left:3px solid var(--acc);border-radius:0 6px 6px 0;background:var(--paper)}
+.serv-info b{font-family:var(--display)}
+.serv-info p{margin:.25rem 0 0;color:var(--mute)}
+@media (max-width:40rem){
+  .nube{grid-template-columns:1fr;grid-template-rows:auto 5rem auto}
+  .red::before{left:50%;right:auto;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--mute) 0 6px,transparent 6px 10px)}
+  .red span{translate:0;margin-left:7rem}
+  .red i{left:calc(50% - 5px)}
+  .anim .red i{animation-name:paqueteV}
+  @keyframes paqueteV{0%{top:0;opacity:0}10%,90%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
+}
+
+/* ---------- Certificados ---------- */
+.cert-intro{margin:-.5rem 0 1.25rem;color:var(--mute)}
+.cert-intro a{color:var(--acc);text-underline-offset:3px}
+.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.cert{position:relative;display:block;width:100%;height:13rem;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:900px}
+.cara{position:absolute;inset:0;display:flex;flex-direction:column;gap:.45rem;padding:1.1rem;border:1px solid var(--line);border-radius:10px;background:var(--card);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.2,.4,1),box-shadow .3s,border-color .3s}
+.frente b{font:800 1.12rem/1.25 var(--display)}
+.frente small{color:var(--mute);font-size:.85rem;margin-top:auto}
+.reverso{transform:rotateY(180deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.reverso b{font:800 1rem/1.25 var(--display);color:var(--signal)}
+.reverso span{font-size:.92rem;line-height:1.5}
+.cert[aria-pressed="true"] .frente{transform:rotateY(-180deg)}
+.cert[aria-pressed="true"] .reverso{transform:rotateY(0)}
+@media (hover:hover) and (pointer:fine){
+  .cert:not(.con-doc):hover .frente{transform:rotateY(-180deg)}
+  .cert:not(.con-doc):hover .reverso{transform:rotateY(0)}
+}
+.cert:focus-visible{outline:none}
+.cert:focus-visible .cara{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.sello{align-self:flex-start;font:600 .72rem var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;color:#fff}
+.s-cisco{background:#1BA0D7}.s-tecnm{background:#1B396A}.s-capa{background:#2B8A3E}.s-itesi{background:#B8860B}
+.voltear{position:absolute;right:1rem;bottom:.9rem;color:var(--mute);font-size:1.1rem;transition:rotate .4s}
+.cert:hover .voltear{rotate:180deg}
+@media (prefers-reduced-motion:reduce){.cara{transition:none}}
+
+/* ---------- Certificados con documento ---------- */
+.s-santander{background:#D40000}
+.s-huawei{background:#C7000B}
+.con-doc .frente{overflow:hidden;border-color:color-mix(in srgb,var(--acc) calc(var(--cerca,0)*100%),var(--line));box-shadow:0 calc(var(--cerca,0)*18px) calc(var(--cerca,0)*36px) -18px color-mix(in srgb,var(--acc) 60%,transparent)}
+.con-doc .frente small{max-width:55%}
+.con-doc .ver{align-self:flex-start;font:600 .72rem var(--mono);color:var(--acc);display:inline-flex;align-items:center;gap:.35rem}
+.con-doc .ver::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:latido 2s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 6px transparent}}
+.con-doc .mini{position:absolute;right:-6%;bottom:0;width:50%;border-radius:4px;overflow:hidden;box-shadow:0 10px 24px -8px rgba(5,12,20,.45);border:1px solid var(--line);
+  transform:translateY(calc(68% - var(--cerca,0)*30%)) rotate(calc(9deg - var(--cerca,0)*5deg));transform-origin:bottom right;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.con-doc .mini img{display:block;width:100%;height:auto}
+.con-doc .mini.vert{width:32%;right:-2%}
+.con-doc:hover .mini,.con-doc:focus-visible .mini{transform:translateY(22%) rotate(2deg) scale(1.04)}
+@media (prefers-reduced-motion:reduce){.con-doc .mini{transition:none}.con-doc .ver::before{animation:none}}
+
+/* Vista previa flotante */
+.vista-cert{position:fixed;z-index:55;pointer-events:none;padding:6px 6px 0;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 40px 80px -24px rgba(5,12,20,.55);opacity:0;scale:.85;transition:opacity .2s,scale .3s cubic-bezier(.3,1.3,.5,1)}
+.vista-cert.on{opacity:1;scale:1}
+.vista-cert img{display:block;width:100%;height:auto;border-radius:6px}
+.vista-cert span{display:block;padding:.45rem .3rem .55rem;font:600 .75rem var(--mono);color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){.vista-cert{transition:none;scale:1}}
+
+/* Visor del certificado */
+#certdlg{max-width:60rem}
+.cd-meta{margin:-.4rem 0 1rem!important;color:var(--mute)}
+.cd-img{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.cd-img img{display:block;width:100%;height:auto;max-height:calc(90vh - 17rem);object-fit:contain}
+.cd-desc{margin:1rem 0!important}
+.cd-acciones{display:flex;flex-wrap:wrap;gap:.6rem}
+.cd-acciones [hidden]{display:none}
