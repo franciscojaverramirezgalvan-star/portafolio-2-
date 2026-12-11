@@ -39,31 +39,53 @@
 
   const boton = form.querySelector('button[type="submit"]');
   const T = s => s; // i18n.js traduce automáticamente lo que se escribe en la página
-  const porCorreo = d => {
-    const asunto = encodeURIComponent('Contacto desde tu portafolio: ' + d.nombre);
-    const cuerpo = encodeURIComponent(d.mensaje + '\n\n' + d.nombre + ' (' + d.correo + ')');
-    estado.textContent = T('Abriendo tu aplicación de correo con el mensaje listo.');
-    location.href = 'mailto:' + form.dataset.to + '?subject=' + asunto + '&body=' + cuerpo;
+  /* Envío del formulario, en este orden:
+     1) contacto.php (en un hosting con PHP, como Hostinger)
+     2) FormSubmit (formsubmit.co): funciona en GitHub Pages y otros sitios sin servidor.
+        La PRIMERA vez que alguien envía un mensaje, FormSubmit manda un correo de activación a la
+        dirección de data-to (en index.html). Hay que abrirlo y tocar "Activate Form" una sola vez.
+     3) Si ninguno responde, se muestra el correo para escribir directo. */
+  const destino = form.dataset.to;
+  const enviarPHP = async () => {
+    if (/github\.io$/i.test(location.hostname)) return null; // GitHub Pages no ejecuta PHP
+    let r; try { r = await fetch('contacto.php', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); } catch (x) { return null; }
+    let j = null; try { j = await r.json(); } catch (x) {}
+    if (!j || !('ok' in j)) return null; // no hay PHP en este hosting
+    if (!r.ok || !j.ok) throw new Error(j.error || 'No se pudo enviar. Intenta de nuevo en un momento.');
+    return true;
+  };
+  const enviarFormSubmit = async d => {
+    const r = await fetch('https://formsubmit.co/ajax/' + destino, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        Nombre: d.nombre, Correo: d.correo, Mensaje: d.mensaje,
+        _replyto: d.correo, _subject: 'Contacto desde tu portafolio: ' + d.nombre,
+        _template: 'table', _captcha: 'false', _honey: (form.querySelector('#sitio') || {}).value || ''
+      })
+    });
+    let j = {}; try { j = await r.json(); } catch (x) {}
+    if (String(j.success) === 'true') return true;
+    if (/activ/i.test(j.message || '')) throw new Error('El formulario se está activando. Mientras tanto, escríbeme directo a ' + destino + '.');
+    throw new Error('No se pudo enviar. Escríbeme directo a ' + destino + '.');
+  };
+  const listo = () => {
+    form.reset(); document.getElementById('cont').textContent = '0 / 500'; document.querySelector('.medidor').style.setProperty('--n', 0);
+    estado.textContent = T('¡Mensaje enviado! Te responderé pronto a tu correo.');
+    boton.classList.add('done'); boton.textContent = T('Enviado ✓');
+    form.dispatchEvent(new Event('enviado'));
+    setTimeout(() => { boton.classList.remove('done'); boton.textContent = T('Enviar mensaje'); boton.disabled = false; }, 3000);
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!campos.map(validar).every(Boolean)) { estado.textContent = T('Corrige los campos marcados y vuelve a enviar.'); form.dispatchEvent(new Event('invalido')); return; }
     const d = Object.fromEntries(campos.map(c => [c.name, c.value.trim()]));
-    // Sin servidor (archivo abierto desde la compu): se usa la app de correo
-    if (location.protocol === 'file:') return porCorreo(d);
     boton.disabled = true; boton.textContent = T('Enviando…'); estado.textContent = '';
     try {
-      const r = await fetch('contacto.php', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      let j = {}; try { j = await r.json(); } catch (x) {}
-      if (r.status === 404 || r.status === 405) { boton.disabled = false; boton.textContent = T('Enviar mensaje'); return porCorreo(d); }
-      if (!r.ok || !j.ok) throw new Error(j.error || 'No se pudo enviar. Intenta de nuevo en un momento.');
-      form.reset(); document.getElementById('cont').textContent = '0 / 500'; document.querySelector('.medidor').style.setProperty('--n', 0);
-      estado.textContent = T('¡Mensaje enviado! Te responderé pronto a tu correo.');
-      boton.classList.add('done'); boton.textContent = T('Enviado ✓');
-      form.dispatchEvent(new Event('enviado'));
-      setTimeout(() => { boton.classList.remove('done'); boton.textContent = T('Enviar mensaje'); boton.disabled = false; }, 3000);
+      if (await enviarPHP()) return listo();
+      if (await enviarFormSubmit(d)) return listo();
     } catch (x) {
-      estado.textContent = T(x.message === 'Failed to fetch' ? 'No hay conexión. Revisa tu internet e intenta de nuevo.' : x.message);
+      estado.textContent = x.message === 'Failed to fetch' ? 'No se pudo conectar. Revisa tu internet o escríbeme directo a ' + destino + '.' : x.message;
       boton.disabled = false; boton.textContent = T('Enviar mensaje');
     }
   });

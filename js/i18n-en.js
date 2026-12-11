@@ -303,5 +303,8 @@ window.I18N_REGLAS = [
   [/^bash: (.+): orden no encontrada\. Escribe ayuda\.$/, m => 'bash: ' + m[1] + ': command not found. Type ayuda.'],
   [/^Tema: (oscuro|claro)$/, m => 'Theme: ' + (m[1] === 'oscuro' ? 'dark' : 'light')],
   [/^cd: (.+): no existe la sección$/, m => 'cd: ' + m[1] + ': no such section'],
+  [/^El formulario se está activando\. Mientras tanto, escríbeme directo a (.+)\.$/, m => 'The form is being activated. Meanwhile, write to me directly at ' + m[1] + '.'],
+  [/^No se pudo enviar\. Escríbeme directo a (.+)\.$/, m => 'Could not send. Write to me directly at ' + m[1] + '.'],
+  [/^No se pudo conectar\. Revisa tu internet o escríbeme directo a (.+)\.$/, m => 'Could not connect. Check your internet or write to me directly at ' + m[1] + '.'],
   [/^El servidor no pudo enviar el correo\. Escríbeme directo a (.+)\.$/, m => 'The server could not send the email. Write to me directly at ' + m[1] + '.']
 ];
